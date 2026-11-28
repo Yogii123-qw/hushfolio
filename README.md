@@ -1,9 +1,13 @@
 # Hushfolio: Private papers, sealed on your device
 
+Seal Scan runs exclusively on the device and will refuse to proceed when the on-device model is unavailable. This refusal is intentional and guarantees that no data is sent to the cloud for this action.
+
 A private papers archive (journal entries, notes, letter drafts) whose
 privacy is guaranteed by its hybrid inference architecture, not by a
 promise. Built for the **#BuildHybridAI 2026** hackathon (Google/Firebase,
 Devpost).
+
+Hushfolio uses a single light paper theme by design, because the product is a paper archive sealed with wax.
 
 Sensitive scans run **only on the device**. Everything else prefers the
 device and uses the cloud only when the on-device model is not ready,
@@ -17,7 +21,7 @@ and every run is recorded in a ledger that shows exactly where it ran.
 | Summarize & file | `prefer_on_device` | Structured JSON: title, summary, tags, mood. Saved only when you approve. |
 | Ask this paper | `prefer_on_device`, streaming | Single-turn Q&A over one paper. Answers only from that paper; refuses to invent. |
 | Photo read | `prefer_on_device`, multimodal | Reads a JPEG/PNG photo of a paper document. Warns before running if cloud fallback could send the photo. Photo bytes stay in the browser tab; only extracted text and photo details are saved. |
-| Connect the dots | `prefer_in_cloud`, explicit consent | Themes, connections, and a timeline across 2-8 papers. A consent modal explains that content leaves the device. Disabled in Strict mode. Offline, it falls back to the on-device model per documented SDK semantics, and the result is labeled with its actual source. |
+| Connect the dots | `prefer_in_cloud`, explicit consent | Themes, connections, and a timeline across 2-8 papers. A consent modal explains that content leaves the device. Disabled in Strict mode. Offline, papers cannot be saved until you are back online. The app banner states: "You are offline. AI actions will use the on-device model only, and papers cannot be saved until you are back online." |
 
 **Strict mode** (Settings) forces `only_on_device` for every action and
 disables Connect the dots. **The ledger** records metadata only, action,
@@ -40,13 +44,7 @@ or outputs.
   every value validated, invalid values fall back to defaults and are
   reported in the Status view).
 
-**Free-tier note.** This deployment runs on the Firebase Spark plan (free,
-no card): the core features, the ledger, App Check, and the on-device
-Gemini Nano path all run in full. The Cloud Vertex AI fallback is the only
-part that needs an upgrade. When the project has no billing attached,
-cloud actions fail with a clear message saying a Blaze plan is required,
-and nothing is retried silently or misreported as a bug. To turn cloud AI
-on, upgrade the project to the Blaze plan in the Firebase console.
+**Free-tier note.** This deployment runs on the Firebase Spark plan (free, no card). The core features, the ledger, and the on-device Gemini Nano path run in full. Cloud AI actions require a Blaze billing plan; when no billing is attached, cloud actions fail with a clear message indicating that a Blaze plan is required, and no retries occur silently. To enable cloud AI, upgrade the project to the Blaze plan in the Firebase console.
 
 **Encryption.** Every paper is encrypted on the device with AES-GCM before
 it reaches Firestore. The key comes from a passphrase (PBKDF2-SHA-256,
@@ -96,7 +94,7 @@ Status view (started only by your click, with progress).
 |---|---|
 | `npm run dev` | Development server (port 5173). |
 | `npm run build` | Typecheck + production build. |
-| `npm test` | Unit + integration tests (Vitest, 159 tests). |
+| `npm test` | Unit + integration tests (Vitest, 188 tests). |
 | `npm run contrast` | WCAG contrast check for all 24 used text/background pairs. |
 | `npm run preview` | Serve the production build locally. |
 
@@ -111,6 +109,12 @@ Verification tooling (see `scripts/`):
   preview harness (`preview/`, fixture data, separate Vite config) for
   visual review of the authenticated views.
 - `scripts/contrast-check.mjs`: the contrast check above.
+
+## Verification
+
+- 19 Nov 2026: 188 of 188 unit tests passed.
+- 19 Nov 2026: 23 of 23 live encryption checks passed from the hosted origin, including ciphertext-only storage in Firestore.
+- 19 Nov 2026: 12 of 12 hosting checks passed with 0 page errors across all verification runs.
 
 ## Project structure
 
@@ -130,7 +134,7 @@ src/
                      remoteconfig.ts, deviceModel.ts, logging.ts
   components/        Drawer, Modal, feedback, icons
   views/             Setup, SignIn, Papers, Paper, Ledger, Status, Settings
-tests/               11 files, 159 tests (routing table, schemas,
+tests/               11 files, 188 tests (routing table, schemas,
                      validation, Remote Config, search, export, prompts,
                      errors, paper reader, hybrid factory + orchestrator)
 preview/             DEV-ONLY visual-review harness with fixture data.
@@ -151,7 +155,7 @@ simulation, demo, or canned-response mode anywhere in `src/`.
 
 Verified mechanically (see the numbers in `docs/SUBMISSION.md`):
 
-- Typecheck, production build, 159/159 tests, 24/24 contrast pairs.
+- Typecheck, production build, 188/188 tests, 24/24 contrast pairs.
 - Headless renders: SetupView (desktop + mobile, zero console errors),
   SignInView + honest sign-in failure with a dummy project.
 - Preview-harness renders of all authenticated views (layout only).
