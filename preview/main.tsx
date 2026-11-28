@@ -98,7 +98,7 @@ function Harness() {
         <button
           type="button"
           onClick={() => setOpenPaperId(FIXTURE_PAPERS[0]?.id ?? null)}
-          style={{ padding: "4px 10px" }}
+          style={{ padding: "4px 10px", background: "var(--paper)", color: "var(--ink)", border: "1px solid var(--ink)" }}
         >
           Open first paper
         </button>
