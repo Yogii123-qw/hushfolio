@@ -52,6 +52,7 @@
   color: var(--paper);
   display: flex;
   flex-direction: column;
+  border-right: 1px solid var(--rail-line);
 }
 
 .rail-brand {
@@ -60,6 +61,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   position: relative;
+  border-bottom: 1px solid var(--rail-line);
 }
 
 .rail-seal {
