@@ -1194,7 +1194,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sheet,
-  .modal-sheet {
+  .modal-sheet,
+  .seal-badge-enter,
+  .skeleton-bar,
+  .skeleton-bar-short {
     animation: none;
   }
 
