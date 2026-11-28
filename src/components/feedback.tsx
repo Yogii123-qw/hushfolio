@@ -21,9 +21,12 @@ export function SourcePill({ source }: { source: InferenceSourceValue }): JSX.El
   return <span className="pill pill-none">Not run</span>;
 }
 
-export function SealBadge({ label }: { label: string }): JSX.Element {
+export function SealBadge({ label, animate = false }: { label: string; animate?: boolean }): JSX.Element {
   return (
-    <span className="seal-badge" title="Sealed: this content was processed on this device only">
+    <span
+      className={animate ? "seal-badge seal-badge-enter" : "seal-badge"}
+      title="Sealed: this content was processed on this device only"
+    >
       <SealIcon size={16} /> {label}
     </span>
   );

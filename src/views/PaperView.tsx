@@ -42,6 +42,7 @@ export function PaperView({ ctx, paperId, onBack, onDeleted }: PaperViewProps): 
   const [runningAction, setRunningAction] = useState<ActionId | null>(null);
   const [actionError, setActionError] = useState<AppError | null>(null);
   const [sealResult, setSealResult] = useState<{ data: SensitivityResult; meta: RunMeta } | null>(null);
+  const [justSealed, setJustSealed] = useState(false);
   const [summaryResult, setSummaryResult] = useState<{ data: SummaryResult; meta: RunMeta } | null>(null);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -62,6 +63,7 @@ export function PaperView({ ctx, paperId, onBack, onDeleted }: PaperViewProps): 
   const loadPaper = useCallback(async () => {
     setLoading(true);
     setError(null);
+    setJustSealed(false);
     try {
       const loaded = await getPaper(services.db, user.uid, paperId, ctx.cryptoKey);
       if (!mountedRef.current) return;
@@ -230,6 +232,7 @@ export function PaperView({ ctx, paperId, onBack, onDeleted }: PaperViewProps): 
       );
       setSaveNote("Seal Scan result saved to the paper.");
       await loadPaper();
+      setJustSealed(true);
     } catch (saveError) {
       setActionError(toAppError(saveError, "Saving the scan result failed"));
     }
@@ -420,7 +423,7 @@ export function PaperView({ ctx, paperId, onBack, onDeleted }: PaperViewProps): 
               </p>
               {paper.sensitivity !== null ? (
                 <p className="sheet-meta">
-                  <SealBadge label="Sealed" /> Sensitivity {paper.sensitivity.level}. Scanned{" "}
+                  <SealBadge label="Sealed" animate={justSealed} /> Sensitivity {paper.sensitivity.level}. Scanned{" "}
                   {formatDateTime(paper.sensitivity.scannedAt)}
                   {paper.sensitivity.scannedOnDevice ? " on this device" : ""}. Categories:{" "}
                   {paper.sensitivity.categories.length > 0 ? paper.sensitivity.categories.join(", ") : "none"}.
