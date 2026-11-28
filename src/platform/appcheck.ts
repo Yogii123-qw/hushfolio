@@ -75,6 +75,6 @@ export function initAppCheckForApp(app: FirebaseApp, options: AppCheckOptions): 
   logInfo("appcheck_initialized", { mode: "recaptcha" });
   return {
     mode: "recaptcha",
-    detail: "App Check is active with the reCAPTCHA Enterprise provider.",
+    detail: "App Check is initialized with the reCAPTCHA Enterprise provider.",
   };
 }
