@@ -174,6 +174,36 @@ Updated 19 Nov 2026 ~18:40 WIB.
 - Perbaikan judul + deskripsi + tag video YouTube (pzff5kdGw2o) SELESAI
   20:34 WIB (akun Google Bruno Srna, terverifikasi di halaman publik,
   nol strip panjang, video tetap Publik).
+- Bersih-bersih strip panjang di dalam aplikasi SELESAI 20:44 WIB:
+  96 karakter di 39 file repo (string UI, komentar, nama tes, skrip),
+  tes 188/188, tsc bersih, build lolos, Groq APPROVE, commit 6713ab4
+  ter-push, gh-pages 6041e20 ter-deploy; verifikasi live: bundle baru
+  D8BBVvDr tersaji, 0 strip panjang, 0 page error. TIDAK perlu submit
+  ulang Devpost (link demo sama, submission 1312273 tetap SUBMITTED).
+  Sisa jujur: video masih menampilkan teks lama di shot setup
+  passphrase (dan mungkin ledger); rekam ulang hanya bila Bos perintahkan.
+- Ronde sempurnakan 28 Nov 2026 10:08-10:19 WIB (perintah Bos 10:01 WIB):
+  H1 SUBMISSION.md Honest limits ditulis ulang sesuai fakta 28 Nov
+  (cloud AI terverifikasi OFF di Spark, on-device belum terverifikasi,
+  video v3 direkam dari aplikasi live); draf Devpost diselaraskan
+  (cloud AI off, on-device only sampai Blaze ditambah). H2 pemicu D1
+  terbukti end-to-end di UI aplikasi (Firefox, preview harness):
+  seal-badge-enter + animasi seal-press 200 ms berjalan (33 ms dan
+  99,6 ms), selesai tepat di 200 ms, 0 page error. H3 video v4 selesai
+  sebagai file baru hushfolio-demo-v4.mp4 (106,8 dtk, H.264 1280x800
+  30 fps, sha256 ffa7369b1ba651af930877a5b2231490ec1f1f50a95041035a8be5c2d838ca98;
+  v3 TIDAK disentuh, sha256 5e92e437... utuh): shot 1 baru 30,2 dtk
+  (sign in, seal, paper, panel refusal tertahan readable), shot 2-5
+  pakai footage v3, caption cocok per shot (8 frame terverifikasi).
+  Dua bug skrip video ditemukan dan diperbaiki di ronde ini:
+  record.py merge shot 1 (snapshot pra-rekam + sumber v3 backup)
+  dan make-captions.py jam final multi-raw (caption v3 tetap
+  byte-identik). H5 on-device Chrome 139+ tetap belum terverifikasi:
+  Chrome for Testing 159 headless tidak mengekspos LanguageModel,
+  dengan maupun tanpa flag Prompt API. Tes 188/188, build lolos,
+  contrast 24/24, gitleaks 5 temuan sama (sudah triase, bukan secret).
+  Sisa: 2 user doc + paper demo dari 2x rekam shot 1 perlu bersih-bersih
+  console Firebase; video v4 menunggu persetujuan Bos sebelum ganti v3.
 - Item 3: fresh Firebase project test (staged; stop at stage 1 if 403).
 - Demo video on HOLD until all three items are done (video must be
   recorded from the final build, and the script gains a passphrase step).

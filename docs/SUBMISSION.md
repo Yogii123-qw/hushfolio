@@ -77,18 +77,32 @@ instructions; with one, every AI call is a real Firebase AI Logic call.
 - `git remote -v`: github.com/Yogii123-qw/hushfolio, pushed public
   19 Nov 2026 07:09 WIB; local commits after the push not yet pushed.
 
-## Honest limits (what was NOT verified live)
+## Honest limits (verified status, 28 Nov 2026)
 
-Live on-device inference, live cloud inference and fallback, and live
-Firestore/Auth/App Check/Remote Config round-trips are STILL NOT
-verified. The Firebase project now exists (gate 1 done), but the
-verification VM's headless Chromium cannot reach Google APIs (egress
-proxy tunnel failure), and live on-device inference needs Chrome with
-the Gemini Nano model. The routing, parsing, streaming, and ledger
-logic is covered by 188 tests including SDK-boundary doubles, but a
-test double is not a live model. Live verification is in progress in
-the "Uji Hushfolio" test chat and must finish before the demo video
-is recorded.
+- Cloud AI is verified OFF on the current deployment. The project runs
+  on the Firebase Spark (free) plan with no billing. A live check on
+  28 Nov 2026 ran Summarize and Ask from the hosted demo and both
+  failed with the explicit Blaze billing error. Cloud actions are not
+  retried silently, and the ledger, encryption, and on-device path are
+  unaffected by the failure. There is no billing-free path: the app
+  already uses the Gemini Developer API backend, and the project-level
+  request is rejected with 403. Enabling cloud AI needs the owner to
+  add a Blaze billing plan. Until then, read this submission as
+  on-device only.
+- Live on-device inference is NOT verified. It needs Chrome desktop
+  139 or later with the Prompt API and a downloaded Gemini Nano model.
+  The verification VM only has headless Chrome for Testing 159, which
+  exposes no LanguageModel global (probed 28 Nov 2026, with and
+  without the Prompt API flag), so no live on-device run has been
+  recorded. A full desktop Chrome with the downloaded model is still
+  needed. The routing, parsing, streaming, and ledger logic is covered
+  by 188 tests including SDK-boundary doubles, but a test double is
+  not a live model.
+- Live Firestore, Auth, App Check, and Remote Config round-trips were
+  verified on 19 Nov 2026 (23 of 23 live encryption checks from the
+  hosted origin, 12 of 12 hosting checks). The demo video v3 was
+  recorded on 28 Nov 2026 from the live hosted app and shows the real
+  refusal panels for the on-device and cloud paths.
 
 ## Owner gates (decisions + accounts only the owner can provide)
 
