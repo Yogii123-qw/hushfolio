@@ -7,7 +7,7 @@ import { FIXTURE_PAPERS } from "./data";
 export const SEARCH_FETCH_CAP = 200;
 
 export async function listPapersPage() {
-  return { papers: [...FIXTURE_PAPERS], nextCursor: null, hasMore: false, skippedMalformed: 0 };
+  return { papers: [...FIXTURE_PAPERS], locked: [], nextCursor: null, hasMore: false, skippedMalformed: 0 };
 }
 
 export async function getPaper(_db: unknown, _uid: string, paperId: string) {
@@ -23,5 +23,5 @@ export async function updatePaper() {}
 export async function deletePaper() {}
 
 export async function fetchPapersForSearch() {
-  return { papers: [...FIXTURE_PAPERS], truncated: false, skippedMalformed: 0 };
+  return { papers: [...FIXTURE_PAPERS], lockedCount: 0, truncated: false, skippedMalformed: 0 };
 }
