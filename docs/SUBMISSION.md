@@ -52,7 +52,7 @@ instructions; with one, every AI call is a real Firebase AI Logic call.
 | Hosted project URL (strongly encouraged, not required) | NOT YET HOSTED, owner decision. |
 | Project is free | Yes. No payments, no paywalls. |
 | All materials in English | UI, README, and this draft are in English. |
-| No production API keys / live secrets / PII in the repo | Config only via env vars; `.env.example` has placeholders; secret grep audit clean (see verification). |
+| No production API keys / live secrets / PII in the repo | Config only via env vars; `.env.example` has placeholders; no filled `.env` is tracked. History scan (`gitleaks git`, 28 Nov 2026, 24 commits): 5 findings, all triaged. One is a test-fixture false positive (a literal SECRET_BODY string in tests/validation.test.ts). Four are the public Firebase web config baked into the built bundle on the gh-pages deploy branch only; the web API key and reCAPTCHA site key are public client identifiers by Firebase design and are served to every visitor of the live demo. No service-account, admin, or private key is present in any branch. |
 | AI coding tools / coding agents allowed | Allowed per the rules; pre-existing code: none, 100% new code written for this submission. |
 
 ## Verification numbers (19 Nov 2026, local machine)
