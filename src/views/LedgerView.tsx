@@ -88,7 +88,14 @@ export function LedgerView({ ctx }: { ctx: AppContext }): JSX.Element {
       {error !== null ? <ErrorPanel error={error} onRetry={() => void loadFirstPage()} retryLabel="Reload ledger" /> : null}
 
       {loading ? (
-        <p style={{ marginTop: 24 }}>Loading the ledger…</p>
+        <div role="status" aria-label="Loading ledger">
+          {[0, 1, 2, 3, 4].map((index) => (
+            <div className="skeleton-row" key={index}>
+              <div className="skeleton-bar" />
+              <div className="skeleton-bar-short" />
+            </div>
+          ))}
+        </div>
       ) : entries.length === 0 ? (
         <div style={{ marginTop: 24 }}>
           <EmptyState

@@ -364,7 +364,14 @@ export function PapersView({ ctx, composing, onComposingChange, draft, onDraftCh
       {error !== null ? <ErrorPanel error={error} onRetry={() => void loadFirstPage()} retryLabel="Reload papers" /> : null}
 
       {loading ? (
-        <p style={{ marginTop: 24 }}>Loading your papers…</p>
+        <div role="status" aria-label="Loading papers">
+          {[0, 1, 2].map((index) => (
+            <div className="skeleton-row" key={index}>
+              <div className="skeleton-bar" />
+              <div className="skeleton-bar-short" />
+            </div>
+          ))}
+        </div>
       ) : displayed.length === 0 && locked.length === 0 ? (
         <div style={{ marginTop: 24 }}>
           {query.trim() === "" && tagFilter === null ? (

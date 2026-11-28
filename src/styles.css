@@ -1043,6 +1043,43 @@
   margin: var(--space-2) 0 0;
 }
 
+.skeleton-row {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-top: 24px;
+}
+
+.skeleton-bar {
+  height: 19px;
+  width: 60%;
+  background: var(--paper-dim);
+  border-radius: var(--radius-sm);
+  animation: skeleton-pulse 1200ms ease-in-out infinite;
+}
+
+.skeleton-bar-short {
+  height: 13px;
+  width: 40%;
+  background: var(--paper-dim);
+  border-radius: var(--radius-sm);
+  margin-top: var(--space-2);
+  animation: skeleton-pulse 1200ms ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  from {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 /* ---------- Setup / sign-in ---------- */
 
 .setup-sheet,
