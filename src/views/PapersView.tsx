@@ -403,15 +403,23 @@ export function PapersView({ ctx, composing, onComposingChange, draft, onDraftCh
                       <span className="paper-row-title">{paper.title}</span>
                       <span className="paper-row-meta" style={{ display: "block" }}>
                         Updated {formatDateTime(paper.updatedAt)}
-                        {paper.tags.length > 0 ? ` - filed under ${paper.tags.join(", ")}` : ""}
                       </span>
+                      {paper.tags.length > 0 ? (
+                        <span style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+                          {paper.tags.map((tag) => (
+                            <span key={tag} className="tag-static">
+                              {tag}
+                            </span>
+                          ))}
+                        </span>
+                      ) : null}
                       {paper.summary !== null ? <span className="paper-row-snippet">{paper.summary}</span> : null}
                     </span>
                     <span className="paper-row-side">
                       {paper.sensitivity !== null && paper.sensitivity.scannedOnDevice ? (
                         <SealBadge label="Sealed" />
                       ) : null}
-                      <span className="tag-static">{paper.mood}</span>
+                      <span className="mood-static">{paper.mood}</span>
                     </span>
                   </button>
                 </div>
