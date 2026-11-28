@@ -64,6 +64,10 @@ export function LedgerView({ ctx }: { ctx: AppContext }): JSX.Element {
     }
   };
 
+  const onDeviceCount = entries.filter((entry) => entry.inferenceSource === "on_device").length;
+  const cloudCount = entries.filter((entry) => entry.inferenceSource === "in_cloud").length;
+  const failedCount = entries.filter((entry) => !entry.ok).length;
+
   return (
     <div>
       <div className="view-head">
@@ -95,21 +99,40 @@ export function LedgerView({ ctx }: { ctx: AppContext }): JSX.Element {
           />
         </div>
       ) : (
-        <div className="ledger-list" style={{ marginTop: 24 }}>
-          {entries.map((entry) => (
-            <div className="ledger-row" key={entry.id}>
-              <div>
-                <p className="ledger-row-action">{ACTION_LABELS[entry.action]}</p>
-                <p className="ledger-row-meta">
-                  Requested: {entry.requestedMode.replaceAll("_", " ")}.{" "}
-                  {formatDateTime(entry.createdAt)}. Took {formatDuration(entry.durationMs)}.
-                  {entry.errorCode !== null ? ` Error: ${entry.errorCode}.` : ""}
-                </p>
+        <>
+          <p className="ledger-summary" role="status">
+            Showing {entries.length} {entries.length === 1 ? "run" : "runs"} on this page:{" "}
+            {onDeviceCount} on this device, {cloudCount} in the cloud, {failedCount} failed.
+          </p>
+          <div className="ledger-list" style={{ marginTop: 24 }}>
+            {entries.map((entry) => (
+              <div className="ledger-row" key={entry.id}>
+                <div>
+                  <p className="ledger-row-action">{ACTION_LABELS[entry.action]}</p>
+                  <p className="ledger-row-meta">
+                    {entry.inferenceSource === "on_device"
+                      ? "On this device"
+                      : entry.inferenceSource === "in_cloud"
+                        ? "In the cloud"
+                        : "Not run"}
+                    {", "}
+                    {formatDuration(entry.durationMs)}
+                    {", "}
+                    {entry.ok ? "succeeded" : `failed: ${entry.errorCode ?? "unknown error"}`}.
+                  </p>
+                  <details className="ledger-row-details">
+                    <summary>Details</summary>
+                    <p>
+                      Requested: {entry.requestedMode.replaceAll("_", " ")}.{" "}
+                      {formatDateTime(entry.createdAt)}.
+                    </p>
+                  </details>
+                </div>
+                <SourcePill source={entry.inferenceSource} />
               </div>
-              <SourcePill source={entry.inferenceSource} />
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </>
       )}
 
       {hasMore ? (

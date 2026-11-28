@@ -1017,6 +1017,32 @@
   font-size: 13px;
 }
 
+.ledger-summary {
+  background: var(--paper-dim);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin-top: 24px;
+  font-size: 14px;
+}
+
+.ledger-row-details {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+.ledger-row-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--slate);
+}
+
+.ledger-row-details p {
+  font-size: 13px;
+  color: var(--slate);
+  margin: var(--space-2) 0 0;
+}
+
 /* ---------- Setup / sign-in ---------- */
 
 .setup-sheet,
