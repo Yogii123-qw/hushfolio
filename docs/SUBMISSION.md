@@ -75,7 +75,8 @@ instructions; with one, every AI call is a real Firebase AI Logic call.
 - App Check provider fix (19 Nov 2026): `ReCaptchaEnterpriseProvider`
   (Groq-confirmed); typecheck clean, tests still 159/159, build passes.
 - `git remote -v`: github.com/Yogii123-qw/hushfolio, pushed public
-  19 Nov 2026 07:09 WIB; local commits after the push not yet pushed.
+  19 Nov 2026 07:09 WIB; latest push 28 Nov 2026 10:20 WIB (commit
+  a0b8c8b, Honest limits rewrite + STATE update, Groq review APPROVE).
 
 ## Honest limits (verified status, 28 Nov 2026)
 
