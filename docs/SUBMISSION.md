@@ -60,7 +60,7 @@ instructions; with one, every AI call is a real Firebase AI Logic call.
 - Typecheck (`tsc --noEmit`): clean.
 - Production build (`vite build`): succeeds; JS 1.03 MB / 310 KB gzip
   (Firebase SDK dominated), CSS 17.2 KB.
-- Tests (`npm test`): 159/159 pass, 11 files.
+- Tests (`npm test`): 188/188 pass, 11 files.
 - Contrast (`npm run contrast`): 24/24 text/background pairs meet WCAG AA
   (≥ 4.5:1).
 - Headless walkthrough (Playwright, real production build): 26/26 steps:
@@ -85,7 +85,7 @@ verified. The Firebase project now exists (gate 1 done), but the
 verification VM's headless Chromium cannot reach Google APIs (egress
 proxy tunnel failure), and live on-device inference needs Chrome with
 the Gemini Nano model. The routing, parsing, streaming, and ledger
-logic is covered by 159 tests including SDK-boundary doubles, but a
+logic is covered by 188 tests including SDK-boundary doubles, but a
 test double is not a live model. Live verification is in progress in
 the "Uji Hushfolio" test chat and must finish before the demo video
 is recorded.
