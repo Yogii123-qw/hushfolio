@@ -183,6 +183,10 @@ export function SettingsView({ ctx }: { ctx: AppContext }): JSX.Element {
           demo mode exists anywhere in the app.
         </p>
         <p style={{ marginTop: 8 }}>
+          Hushfolio uses a single light paper theme by design, because the product is a paper
+          archive sealed with wax.
+        </p>
+        <p style={{ marginTop: 8 }}>
           Prompt version {config.promptVersion}. Cloud model {config.cloudModel}. Page size{" "}
           {config.pageSize}. Max paper size {config.maxPaperChars.toLocaleString()} characters.
         </p>
